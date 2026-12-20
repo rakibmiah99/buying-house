@@ -1,0 +1,626 @@
+/* ==========================================================================
+   Buying House — public site theme
+   Dark, gold-accented theme layered on top of Bootstrap 5.
+   ========================================================================== */
+
+:root {
+    --bh-bg: #0b0c0e;
+    --bh-bg-soft: #111317;
+    --bh-card: #15171b;
+    --bh-border: rgba(255, 255, 255, 0.08);
+    --bh-border-strong: rgba(255, 255, 255, 0.16);
+    --bh-text: #eef0f2;
+    --bh-text-muted: #9aa0a8;
+    --bh-accent: #d8a74c;
+    --bh-accent-strong: #ecc374;
+    --bh-accent-soft: rgba(216, 167, 76, 0.12);
+    --bh-radius: 16px;
+    --bh-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --bh-font-serif: "Playfair Display", Georgia, serif;
+}
+
+body.bh-site {
+    background-color: var(--bh-bg);
+    color: var(--bh-text);
+    font-family: var(--bh-font-sans);
+    overflow-x: hidden;
+}
+
+.bh-site a {
+    text-decoration: none;
+}
+
+.bh-site ::selection {
+    background: var(--bh-accent);
+    color: #1a1406;
+}
+
+.bh-container {
+    max-width: 1240px;
+}
+
+.bh-text-muted {
+    color: var(--bh-text-muted) !important;
+}
+
+.bh-accent {
+    color: var(--bh-accent) !important;
+}
+
+.bh-serif {
+    font-family: var(--bh-font-serif);
+}
+
+/* ---------- Buttons ---------- */
+.btn-bh-accent {
+    background: linear-gradient(135deg, var(--bh-accent-strong), var(--bh-accent));
+    border: none;
+    color: #1a1406;
+    font-weight: 600;
+    padding: 0.7rem 1.6rem;
+    border-radius: 999px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-bh-accent:hover,
+.btn-bh-accent:focus {
+    color: #1a1406;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(216, 167, 76, 0.35);
+}
+
+.btn-bh-outline {
+    border: 1px solid var(--bh-border-strong);
+    color: var(--bh-text);
+    padding: 0.65rem 1.5rem;
+    border-radius: 999px;
+    transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+}
+
+.btn-bh-outline:hover {
+    border-color: var(--bh-accent);
+    color: var(--bh-accent);
+    background: var(--bh-accent-soft);
+}
+
+/* ---------- Navbar ---------- */
+.bh-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background: rgba(11, 12, 14, 0.6);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bh-navbar.is-scrolled {
+    background: rgba(11, 12, 14, 0.92);
+    border-bottom-color: var(--bh-border);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.bh-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--bh-text);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.bh-brand-mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bh-accent-soft);
+    border: 1px solid var(--bh-border-strong);
+    color: var(--bh-accent);
+    font-size: 1.25rem;
+}
+
+.bh-navbar .nav-link {
+    color: var(--bh-text);
+    opacity: 0.78;
+    font-weight: 500;
+    padding: 0.5rem 0.9rem !important;
+    position: relative;
+}
+
+.bh-navbar .nav-link.active,
+.bh-navbar .nav-link:hover,
+.bh-navbar .nav-link:focus {
+    opacity: 1;
+    color: var(--bh-accent-strong);
+}
+
+.bh-navbar .navbar-toggler {
+    border-color: var(--bh-border-strong);
+}
+
+.bh-navbar .navbar-toggler-icon {
+    filter: invert(1) grayscale(1);
+}
+
+/* ---------- Section eyebrow / heading ---------- */
+.bh-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 1rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--bh-accent);
+    border: 1px solid var(--bh-border-strong);
+    border-radius: 999px;
+    background: var(--bh-accent-soft);
+}
+
+.bh-section {
+    padding-block: clamp(3.5rem, 6vw, 6.5rem);
+}
+
+.bh-section-head {
+    max-width: 720px;
+    margin-inline: auto;
+}
+
+.bh-section-head h2 {
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+/* ---------- Hero ---------- */
+.bh-hero {
+    position: relative;
+    padding-block: clamp(5rem, 10vw, 9rem) clamp(4rem, 8vw, 7rem);
+    background:
+        radial-gradient(60% 55% at 85% 10%, rgba(216, 167, 76, 0.16), transparent 60%),
+        radial-gradient(45% 45% at 10% 100%, rgba(216, 167, 76, 0.08), transparent 60%),
+        var(--bh-bg);
+    border-bottom: 1px solid var(--bh-border);
+    overflow: hidden;
+}
+
+.bh-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: radial-gradient(60% 60% at 60% 20%, black, transparent 80%);
+    pointer-events: none;
+}
+
+.bh-hero .display-3 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.bh-stat {
+    border-right: 1px solid var(--bh-border);
+}
+
+.bh-stat:last-child {
+    border-right: none;
+}
+
+.bh-stat .num {
+    font-family: var(--bh-font-serif);
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    color: var(--bh-accent);
+    font-weight: 700;
+}
+
+/* ---------- Cards ---------- */
+.bh-card {
+    background: var(--bh-card);
+    border: 1px solid var(--bh-border);
+    border-radius: var(--bh-radius);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+}
+
+.bh-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--bh-border-strong);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4);
+}
+
+.bh-icon-badge {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bh-accent-soft);
+    border: 1px solid var(--bh-border-strong);
+    color: var(--bh-accent);
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.bh-badge-soft {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--bh-text-muted);
+    border: 1px solid var(--bh-border);
+    border-radius: 999px;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.78rem;
+}
+
+/* ---------- Industry / service / faq cards ---------- */
+.bh-tile {
+    background: var(--bh-card);
+    border: 1px solid var(--bh-border);
+    border-radius: var(--bh-radius);
+    padding: 1.9rem;
+    height: 100%;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.bh-tile:hover {
+    transform: translateY(-4px);
+    border-color: var(--bh-accent);
+}
+
+/* ---------- Process timeline ---------- */
+.bh-timeline {
+    position: relative;
+}
+
+.bh-timeline::before {
+    content: "";
+    position: absolute;
+    left: 27px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(var(--bh-accent), rgba(216, 167, 76, 0.1));
+}
+
+@media (min-width: 992px) {
+    .bh-timeline::before {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+.bh-timeline-item {
+    position: relative;
+    padding-left: 72px;
+    padding-bottom: 3rem;
+}
+
+.bh-timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+.bh-timeline-node {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--bh-bg-soft);
+    border: 2px solid var(--bh-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--bh-accent);
+    font-size: 1.3rem;
+    z-index: 2;
+}
+
+@media (min-width: 992px) {
+    .bh-timeline-item {
+        padding-left: 0;
+        width: 50%;
+    }
+
+    .bh-timeline-item .bh-timeline-node {
+        left: auto;
+        right: -28px;
+        top: 0;
+    }
+
+    .bh-timeline-item .bh-timeline-card {
+        text-align: right;
+        padding-right: 3rem;
+    }
+
+    .bh-timeline-item:nth-child(even) {
+        margin-left: 50%;
+    }
+
+    .bh-timeline-item:nth-child(even) .bh-timeline-node {
+        left: -28px;
+        right: auto;
+    }
+
+    .bh-timeline-item:nth-child(even) .bh-timeline-card {
+        text-align: left;
+        padding-left: 3rem;
+        padding-right: 0;
+    }
+}
+
+/* ---------- Gallery / factory images ---------- */
+.bh-gallery-item {
+    border-radius: var(--bh-radius);
+    overflow: hidden;
+    position: relative;
+    border: 1px solid var(--bh-border);
+    display: block;
+    width: 100%;
+    padding: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.bh-gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.bh-gallery-item:hover img {
+    transform: scale(1.08);
+}
+
+.bh-gallery-caption {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    padding: 1rem 1.2rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+    font-weight: 600;
+    text-align: left;
+}
+
+.bh-gallery-zoom {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    color: #fff;
+    background: rgba(11, 12, 14, 0.35);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.bh-gallery-item:hover .bh-gallery-zoom {
+    opacity: 1;
+}
+
+/* ---------- Gallery lightbox modal ---------- */
+.bh-gallery-modal .modal-dialog {
+    max-width: min(1100px, 92vw);
+}
+
+.bh-gallery-modal .modal-content {
+    background: #000;
+    border: 1px solid var(--bh-border-strong);
+    border-radius: var(--bh-radius);
+    overflow: hidden;
+}
+
+.bh-gallery-modal .bh-gallery-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 6;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 50%;
+    padding: 0.6rem;
+    opacity: 1;
+}
+
+.bh-gallery-carousel .carousel-item img {
+    width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+    background: #000;
+}
+
+.bh-gallery-carousel .carousel-caption {
+    position: static;
+    background: #000;
+    padding: 0.9rem 1.5rem 1.3rem;
+    color: var(--bh-text);
+}
+
+.bh-gallery-carousel .carousel-control-prev,
+.bh-gallery-carousel .carousel-control-next {
+    width: 4rem;
+}
+
+.bh-gallery-carousel .carousel-control-prev-icon,
+.bh-gallery-carousel .carousel-control-next-icon {
+    background-color: rgba(0, 0, 0, 0.55);
+    border-radius: 50%;
+    padding: 1.3rem;
+    background-size: 50%;
+}
+
+.bh-gallery-counter {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    z-index: 6;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* ---------- Products ---------- */
+.bh-product-card .bh-product-img {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--bh-radius) var(--bh-radius) 0 0;
+}
+
+.bh-product-card .bh-product-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.bh-product-card:hover .bh-product-img img {
+    transform: scale(1.06);
+}
+
+.bh-product-card .bh-product-body {
+    border: 1px solid var(--bh-border);
+    border-top: none;
+    border-radius: 0 0 var(--bh-radius) var(--bh-radius);
+    padding: 1.25rem 1.4rem;
+}
+
+.bh-breadcrumb-bar {
+    background: var(--bh-bg-soft);
+    border-bottom: 1px solid var(--bh-border);
+    padding-block: 2.5rem;
+}
+
+.bh-breadcrumb-bar .breadcrumb-item a {
+    color: var(--bh-text-muted);
+}
+
+.bh-breadcrumb-bar .breadcrumb-item.active {
+    color: var(--bh-accent);
+}
+
+.bh-thumb-strip img {
+    border-radius: 12px;
+    border: 1px solid var(--bh-border);
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    width: 100%;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.bh-thumb-strip img:hover,
+.bh-thumb-strip img.is-active {
+    border-color: var(--bh-accent);
+}
+
+/* ---------- Accordion (FAQ) ---------- */
+.bh-accordion .accordion-item {
+    background: var(--bh-card);
+    border: 1px solid var(--bh-border);
+    border-radius: var(--bh-radius) !important;
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+
+.bh-accordion .accordion-button {
+    background: var(--bh-card);
+    color: var(--bh-text);
+    font-weight: 600;
+    box-shadow: none !important;
+}
+
+.bh-accordion .accordion-button:not(.collapsed) {
+    color: var(--bh-accent);
+}
+
+.bh-accordion .accordion-button::after {
+    filter: invert(72%) sepia(37%) saturate(508%) hue-rotate(354deg) brightness(95%) contrast(92%);
+}
+
+.bh-accordion .accordion-body {
+    color: var(--bh-text-muted);
+}
+
+/* ---------- Footer ---------- */
+.bh-footer {
+    background: var(--bh-bg-soft);
+    border-top: 1px solid var(--bh-border);
+    padding-block: 4rem 2rem;
+}
+
+.bh-footer a {
+    color: var(--bh-text-muted);
+    transition: color 0.2s ease;
+}
+
+.bh-footer a:hover {
+    color: var(--bh-accent);
+}
+
+.bh-social {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--bh-border-strong);
+    color: var(--bh-text);
+}
+
+.bh-social:hover {
+    border-color: var(--bh-accent);
+    color: var(--bh-accent);
+}
+
+/* ---------- Back to top ---------- */
+#bhBackToTop {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: var(--bh-accent);
+    color: #1a1406;
+    border: none;
+    z-index: 1040;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------- Reveal-on-scroll helper ---------- */
+[data-bh-animate] {
+    opacity: 0;
+}
+
+[data-bh-animate].bh-in-view {
+    opacity: 1;
+}
+
+/* ---------- Misc ---------- */
+.bh-divider {
+    height: 1px;
+    background: var(--bh-border);
+    border: none;
+}
+
+.bh-rich-text p:last-child {
+    margin-bottom: 0;
+}
+
+.bh-rich-text img {
+    max-width: 100%;
+    border-radius: 12px;
+}
