@@ -59,7 +59,7 @@
                     <div class="col-md-6 col-lg-4">
                         <div class="bh-tile" data-bh-animate data-bh-delay="{{ $index * 80 }}">
                             <span class="bh-icon-badge mb-3"><i class="{{ $service->icon }}"></i></span>
-                            <h5 class="text-white">{{ $service->title }}</h5>
+                            <h5 class="fw-bold">{{ $service->title }}</h5>
                             <p class="bh-text-muted mb-0">{{ Str::limit($service->description, 110) }}</p>
                         </div>
                     </div>
@@ -83,12 +83,8 @@
 
             <div class="row g-4">
                 @foreach ($industries as $index => $industry)
-                    <div class="col-sm-6 col-lg-3">
-                        <div class="bh-tile" data-bh-animate data-bh-delay="{{ $index * 70 }}">
-                            <span class="bh-icon-badge mb-3"><i class="{{ $industry->icon }}"></i></span>
-                            <h6 class="text-white">{{ $industry->title }}</h6>
-                            <p class="bh-text-muted small mb-0">{{ Str::limit($industry->description, 90) }}</p>
-                        </div>
+                    <div class="col-sm-6 col-lg-4">
+                        @include('site.partials.industry-tile', ['industry' => $industry, 'index' => $index, 'compact' => true])
                     </div>
                 @endforeach
             </div>
@@ -113,7 +109,7 @@
                     <div class="bh-timeline-item" data-bh-animate data-bh-delay="{{ $index * 90 }}">
                         <span class="bh-timeline-node"><i class="{{ $process->icon }}"></i></span>
                         <div class="bh-timeline-card">
-                            <h5 class="text-white mb-2">{{ $process->title }}</h5>
+                            <h5 class="fw-bold mb-2">{{ $process->title }}</h5>
                             <p class="bh-text-muted mb-0">{{ $process->description }}</p>
                         </div>
                     </div>
@@ -164,7 +160,7 @@
                                 <img src="{{ asset('storage/' . $image->image) }}" alt="{{ $image->name }}">
                                 <span class="bh-gallery-zoom"><i class="bx bx-expand"></i></span>
                                 @if ($image->name)
-                                    <div class="bh-gallery-caption text-white">{{ $image->name }}</div>
+                                    <div class="bh-gallery-caption">{{ $image->name }}</div>
                                 @endif
                             </button>
                         </div>
@@ -200,7 +196,7 @@
                                     @endif
                                 </div>
                                 <div class="p-4">
-                                    <h5 class="text-white mb-2">{{ $company->name }}</h5>
+                                    <h5 class="fw-bold mb-2">{{ $company->name }}</h5>
                                     <p class="bh-text-muted small mb-0">{{ Str::limit($company->description, 100) }}</p>
                                 </div>
                             </a>

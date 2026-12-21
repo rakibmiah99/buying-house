@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-bs-theme="dark">
+<html lang="en" data-bs-theme="light">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', config('app.name')) &mdash; {{ config('app.name') }}</title>
     <meta name="description" content="@yield('meta_description', 'A trusted buying house connecting global brands with quality, compliant manufacturing partners.')">
+
+    <link rel="icon" type="image/png" href="{{ asset('site/images/favicon.png') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

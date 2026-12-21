@@ -1,7 +1,7 @@
 <nav class="navbar navbar-expand-lg bh-navbar" id="bhNavbar">
     <div class="container bh-container py-2">
         <a class="bh-brand navbar-brand" href="{{ route('site.home') }}">
-            <span class="bh-brand-mark"><i class="bx bx-cube-alt"></i></span>
+            <span class="bh-brand-mark"><img src="{{ asset('site/images/logo.png') }}" alt="{{ config('app.name') }} logo"></span>
             <span>{{ config('app.name') }}</span>
         </a>
 

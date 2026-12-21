@@ -1,19 +1,21 @@
 /* ==========================================================================
    Buying House — public site theme
-   Dark, gold-accented theme layered on top of Bootstrap 5.
+   Light theme with an orange + black brand identity (from the APM TEX BD logo).
    ========================================================================== */
 
 :root {
-    --bh-bg: #0b0c0e;
-    --bh-bg-soft: #111317;
-    --bh-card: #15171b;
-    --bh-border: rgba(255, 255, 255, 0.08);
-    --bh-border-strong: rgba(255, 255, 255, 0.16);
-    --bh-text: #eef0f2;
-    --bh-text-muted: #9aa0a8;
-    --bh-accent: #d8a74c;
-    --bh-accent-strong: #ecc374;
-    --bh-accent-soft: rgba(216, 167, 76, 0.12);
+    --bh-bg: #ffffff;
+    --bh-bg-soft: #f7f6f4;
+    --bh-card: #ffffff;
+    --bh-border: rgba(15, 12, 10, 0.08);
+    --bh-border-strong: rgba(15, 12, 10, 0.16);
+    --bh-text: #171310;
+    --bh-text-muted: #6b6560;
+    --bh-accent: #fd4d04;
+    --bh-accent-strong: #d64300;
+    --bh-accent-soft: rgba(253, 77, 4, 0.1);
+    --bh-shadow: rgba(23, 19, 16, 0.08);
+    --bh-shadow-strong: rgba(23, 19, 16, 0.14);
     --bh-radius: 16px;
     --bh-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
     --bh-font-serif: "Playfair Display", Georgia, serif;
@@ -32,7 +34,7 @@ body.bh-site {
 
 .bh-site ::selection {
     background: var(--bh-accent);
-    color: #1a1406;
+    color: #fff;
 }
 
 .bh-container {
@@ -53,9 +55,9 @@ body.bh-site {
 
 /* ---------- Buttons ---------- */
 .btn-bh-accent {
-    background: linear-gradient(135deg, var(--bh-accent-strong), var(--bh-accent));
+    background: linear-gradient(135deg, var(--bh-accent), var(--bh-accent-strong));
     border: none;
-    color: #1a1406;
+    color: #fff;
     font-weight: 600;
     padding: 0.7rem 1.6rem;
     border-radius: 999px;
@@ -64,9 +66,9 @@ body.bh-site {
 
 .btn-bh-accent:hover,
 .btn-bh-accent:focus {
-    color: #1a1406;
+    color: #fff;
     transform: translateY(-2px);
-    box-shadow: 0 12px 28px rgba(216, 167, 76, 0.35);
+    box-shadow: 0 12px 28px rgba(253, 77, 4, 0.32);
 }
 
 .btn-bh-outline {
@@ -88,7 +90,7 @@ body.bh-site {
     position: sticky;
     top: 0;
     z-index: 1030;
-    background: rgba(11, 12, 14, 0.6);
+    background: rgba(255, 255, 255, 0.7);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid transparent;
@@ -96,9 +98,9 @@ body.bh-site {
 }
 
 .bh-navbar.is-scrolled {
-    background: rgba(11, 12, 14, 0.92);
+    background: rgba(255, 255, 255, 0.94);
     border-bottom-color: var(--bh-border);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 16px 40px var(--bh-shadow);
 }
 
 .bh-brand {
@@ -117,15 +119,23 @@ body.bh-site {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--bh-accent-soft);
+    overflow: hidden;
+    /*background: #171310;*/
     border: 1px solid var(--bh-border-strong);
     color: var(--bh-accent);
     font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.bh-brand-mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .bh-navbar .nav-link {
     color: var(--bh-text);
-    opacity: 0.78;
+    opacity: 0.72;
     font-weight: 500;
     padding: 0.5rem 0.9rem !important;
     position: relative;
@@ -142,10 +152,6 @@ body.bh-site {
     border-color: var(--bh-border-strong);
 }
 
-.bh-navbar .navbar-toggler-icon {
-    filter: invert(1) grayscale(1);
-}
-
 /* ---------- Section eyebrow / heading ---------- */
 .bh-eyebrow {
     display: inline-flex;
@@ -156,7 +162,7 @@ body.bh-site {
     font-weight: 700;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--bh-accent);
+    color: var(--bh-accent-strong);
     border: 1px solid var(--bh-border-strong);
     border-radius: 999px;
     background: var(--bh-accent-soft);
@@ -181,8 +187,8 @@ body.bh-site {
     position: relative;
     padding-block: clamp(5rem, 10vw, 9rem) clamp(4rem, 8vw, 7rem);
     background:
-        radial-gradient(60% 55% at 85% 10%, rgba(216, 167, 76, 0.16), transparent 60%),
-        radial-gradient(45% 45% at 10% 100%, rgba(216, 167, 76, 0.08), transparent 60%),
+        radial-gradient(60% 55% at 85% 10%, rgba(253, 77, 4, 0.12), transparent 60%),
+        radial-gradient(45% 45% at 10% 100%, rgba(253, 77, 4, 0.08), transparent 60%),
         var(--bh-bg);
     border-bottom: 1px solid var(--bh-border);
     overflow: hidden;
@@ -192,8 +198,8 @@ body.bh-site {
     content: "";
     position: absolute;
     inset: 0;
-    background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-image: linear-gradient(rgba(15, 12, 10, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 12, 10, 0.035) 1px, transparent 1px);
     background-size: 42px 42px;
     mask-image: radial-gradient(60% 60% at 60% 20%, black, transparent 80%);
     pointer-events: none;
@@ -215,7 +221,7 @@ body.bh-site {
 .bh-stat .num {
     font-family: var(--bh-font-serif);
     font-size: clamp(1.8rem, 3vw, 2.4rem);
-    color: var(--bh-accent);
+    color: var(--bh-accent-strong);
     font-weight: 700;
 }
 
@@ -224,6 +230,7 @@ body.bh-site {
     background: var(--bh-card);
     border: 1px solid var(--bh-border);
     border-radius: var(--bh-radius);
+    box-shadow: 0 2px 10px var(--bh-shadow);
     transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     height: 100%;
 }
@@ -231,7 +238,7 @@ body.bh-site {
 .bh-card:hover {
     transform: translateY(-6px);
     border-color: var(--bh-border-strong);
-    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 24px 48px var(--bh-shadow-strong);
 }
 
 .bh-icon-badge {
@@ -249,7 +256,7 @@ body.bh-site {
 }
 
 .bh-badge-soft {
-    background: rgba(255, 255, 255, 0.06);
+    background: var(--bh-bg-soft);
     color: var(--bh-text-muted);
     border: 1px solid var(--bh-border);
     border-radius: 999px;
@@ -262,14 +269,50 @@ body.bh-site {
     background: var(--bh-card);
     border: 1px solid var(--bh-border);
     border-radius: var(--bh-radius);
+    box-shadow: 0 2px 10px var(--bh-shadow);
     padding: 1.9rem;
     height: 100%;
-    transition: transform 0.3s ease, border-color 0.3s ease;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .bh-tile:hover {
     transform: translateY(-4px);
     border-color: var(--bh-accent);
+    box-shadow: 0 20px 40px var(--bh-shadow-strong);
+}
+
+.bh-tile-media {
+    padding: 0;
+    overflow: hidden;
+}
+
+.bh-tile-img {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+}
+
+.bh-tile-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.bh-tile-media:hover .bh-tile-img img {
+    transform: scale(1.06);
+}
+
+.bh-tile-icon {
+    position: absolute;
+    left: 1.5rem;
+    bottom: -27px;
+    background: var(--bh-card);
+    box-shadow: 0 10px 24px var(--bh-shadow-strong);
+}
+
+.bh-tile-body {
+    padding: 2.2rem 1.9rem 1.9rem;
 }
 
 /* ---------- Process timeline ---------- */
@@ -284,7 +327,7 @@ body.bh-site {
     top: 0;
     bottom: 0;
     width: 2px;
-    background: linear-gradient(var(--bh-accent), rgba(216, 167, 76, 0.1));
+    background: linear-gradient(var(--bh-accent), rgba(253, 77, 4, 0.1));
 }
 
 @media (min-width: 992px) {
@@ -386,6 +429,7 @@ body.bh-site {
     background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
     font-weight: 600;
     text-align: left;
+    color: #fff;
 }
 
 .bh-gallery-zoom {
@@ -396,7 +440,7 @@ body.bh-site {
     justify-content: center;
     font-size: 1.8rem;
     color: #fff;
-    background: rgba(11, 12, 14, 0.35);
+    background: rgba(0, 0, 0, 0.35);
     opacity: 0;
     transition: opacity 0.25s ease;
 }
@@ -405,14 +449,14 @@ body.bh-site {
     opacity: 1;
 }
 
-/* ---------- Gallery lightbox modal ---------- */
+/* ---------- Gallery lightbox modal (stays dark for image viewing) ---------- */
 .bh-gallery-modal .modal-dialog {
     max-width: min(1100px, 92vw);
 }
 
 .bh-gallery-modal .modal-content {
     background: #000;
-    border: 1px solid var(--bh-border-strong);
+    border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: var(--bh-radius);
     overflow: hidden;
 }
@@ -439,7 +483,7 @@ body.bh-site {
     position: static;
     background: #000;
     padding: 0.9rem 1.5rem 1.3rem;
-    color: var(--bh-text);
+    color: #fff;
 }
 
 .bh-gallery-carousel .carousel-control-prev,
@@ -504,7 +548,7 @@ body.bh-site {
 }
 
 .bh-breadcrumb-bar .breadcrumb-item.active {
-    color: var(--bh-accent);
+    color: var(--bh-accent-strong);
 }
 
 .bh-thumb-strip img {
@@ -539,11 +583,17 @@ body.bh-site {
 }
 
 .bh-accordion .accordion-button:not(.collapsed) {
-    color: var(--bh-accent);
+    color: var(--bh-accent-strong);
+    background: var(--bh-accent-soft);
+}
+
+.bh-accordion .accordion-button:focus {
+    box-shadow: none !important;
 }
 
 .bh-accordion .accordion-button::after {
-    filter: invert(72%) sepia(37%) saturate(508%) hue-rotate(354deg) brightness(95%) contrast(92%);
+    --bs-accordion-btn-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23171310'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+    --bs-accordion-btn-active-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fd4d04'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
 }
 
 .bh-accordion .accordion-body {
@@ -557,13 +607,17 @@ body.bh-site {
     padding-block: 4rem 2rem;
 }
 
+.bh-footer h6 {
+    color: var(--bh-text);
+}
+
 .bh-footer a {
     color: var(--bh-text-muted);
     transition: color 0.2s ease;
 }
 
 .bh-footer a:hover {
-    color: var(--bh-accent);
+    color: var(--bh-accent-strong);
 }
 
 .bh-social {
@@ -579,7 +633,7 @@ body.bh-site {
 
 .bh-social:hover {
     border-color: var(--bh-accent);
-    color: var(--bh-accent);
+    color: var(--bh-accent-strong);
 }
 
 /* ---------- Back to top ---------- */
@@ -594,10 +648,10 @@ body.bh-site {
     align-items: center;
     justify-content: center;
     background: var(--bh-accent);
-    color: #1a1406;
+    color: #fff;
     border: none;
     z-index: 1040;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 12px 28px var(--bh-shadow-strong);
 }
 
 /* ---------- Reveal-on-scroll helper ---------- */

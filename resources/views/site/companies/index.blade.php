@@ -29,7 +29,7 @@
                                 @endif
                             </div>
                             <div class="p-4">
-                                <h5 class="text-white mb-2">{{ $company->name }}</h5>
+                                <h5 class="fw-bold mb-2">{{ $company->name }}</h5>
                                 <p class="bh-text-muted small mb-3">{{ Str::limit($company->description, 110) }}</p>
                                 @if (! empty($company->product_and_services))
                                     <div class="d-flex flex-wrap gap-2">

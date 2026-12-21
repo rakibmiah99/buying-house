@@ -21,7 +21,7 @@
             <span class="bh-eyebrow mb-3"><i class="{{ $eyebrowIcon ?? 'bx bx-info-circle' }}"></i> {{ $eyebrow }}</span>
         @endisset
 
-        <h1 class="display-5 fw-bold text-white mb-3">{{ $title }}</h1>
+        <h1 class="display-5 fw-bold mb-3">{{ $title }}</h1>
 
         @isset($subtitle)
             <p class="fs-6 bh-text-muted mb-0" style="max-width: 640px;">{{ $subtitle }}</p>

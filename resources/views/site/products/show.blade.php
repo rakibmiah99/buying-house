@@ -24,11 +24,13 @@
                         $bhMainImage = $product->images->firstWhere('is_thumbnail', true) ?? $product->images->first();
                     @endphp
 
-                    @if ($bhMainImage)
-                        <div class="bh-gallery-item mb-3" style="aspect-ratio: 1/1;">
+                    <div class="bh-gallery-item mb-3" style="aspect-ratio: 1/1;">
+                        @if ($bhMainImage)
                             <img id="bhMainProductImage" src="{{ asset('storage/' . $bhMainImage->image) }}" alt="{{ $product->name }}">
-                        </div>
-                    @endif
+                        @else
+                            @include('site.partials.fabric-image', ['name' => $category->name])
+                        @endif
+                    </div>
 
                     @if ($product->images->count() > 1)
                         <div class="row g-2 bh-thumb-strip">
@@ -43,7 +45,7 @@
 
                 <div class="col-lg-6">
                     <span class="bh-badge-soft mb-3 d-inline-block">{{ $category->name }}</span>
-                    <h2 class="text-white mb-4">{{ $product->name }}</h2>
+                    <h2 class="fw-bold mb-4">{{ $product->name }}</h2>
                     <div class="bh-rich-text bh-text-muted">
                         {!! $product->description !!}
                     </div>

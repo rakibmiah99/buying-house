@@ -18,11 +18,7 @@
             <div class="row g-4">
                 @forelse ($industries as $index => $industry)
                     <div class="col-sm-6 col-lg-4">
-                        <div class="bh-tile" data-bh-animate data-bh-delay="{{ ($index % 6) * 70 }}">
-                            <span class="bh-icon-badge mb-3"><i class="{{ $industry->icon }}"></i></span>
-                            <h5 class="text-white">{{ $industry->title }}</h5>
-                            <p class="bh-text-muted mb-0">{{ $industry->description }}</p>
-                        </div>
+                        @include('site.partials.industry-tile', ['industry' => $industry, 'index' => $index])
                     </div>
                 @empty
                     <div class="col-12 text-center py-5 bh-text-muted">No industries available yet.</div>

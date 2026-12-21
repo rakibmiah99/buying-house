@@ -16,13 +16,13 @@
                         @if ($bhFooterCompany?->email)
                             <a href="mailto:{{ $bhFooterCompany->email }}" class="d-flex align-items-center gap-3 text-decoration-none">
                                 <span class="bh-icon-badge"><i class="bx bx-envelope"></i></span>
-                                <span class="text-white">{{ $bhFooterCompany->email }}</span>
+                                <span class="fw-semibold" style="color: var(--bh-text);">{{ $bhFooterCompany->email }}</span>
                             </a>
                         @endif
                         @if ($bhFooterCompany?->contact)
                             <a href="tel:{{ $bhFooterCompany->contact }}" class="d-flex align-items-center gap-3 text-decoration-none">
                                 <span class="bh-icon-badge"><i class="bx bx-phone"></i></span>
-                                <span class="text-white">{{ $bhFooterCompany->contact }}</span>
+                                <span class="fw-semibold" style="color: var(--bh-text);">{{ $bhFooterCompany->contact }}</span>
                             </a>
                         @endif
                     </div>
@@ -37,7 +37,7 @@
         <div class="row g-4 g-lg-5">
             <div class="col-lg-4">
                 <a class="bh-brand navbar-brand mb-3 d-inline-flex" href="{{ route('site.home') }}">
-                    <span class="bh-brand-mark"><i class="bx bx-cube-alt"></i></span>
+                    <span class="bh-brand-mark"><img src="{{ asset('site/images/logo.png') }}" alt="{{ config('app.name') }} logo"></span>
                     <span>{{ config('app.name') }}</span>
                 </a>
                 <p class="bh-text-muted">
@@ -46,7 +46,7 @@
             </div>
 
             <div class="col-6 col-lg-2">
-                <h6 class="text-white mb-3">Explore</h6>
+                <h6 class="mb-3">Explore</h6>
                 <ul class="list-unstyled d-flex flex-column gap-2">
                     <li><a href="{{ route('site.services') }}">Services</a></li>
                     <li><a href="{{ route('site.industries') }}">Industries</a></li>
@@ -56,7 +56,7 @@
             </div>
 
             <div class="col-6 col-lg-2">
-                <h6 class="text-white mb-3">Company</h6>
+                <h6 class="mb-3">Company</h6>
                 <ul class="list-unstyled d-flex flex-column gap-2">
                     <li><a href="{{ route('site.companies.index') }}">Our Companies</a></li>
                     <li><a href="{{ route('site.faqs') }}">FAQs</a></li>
@@ -65,7 +65,7 @@
             </div>
 
             <div class="col-lg-4">
-                <h6 class="text-white mb-3">Head Office</h6>
+                <h6 class="mb-3">Head Office</h6>
                 @if ($bhFooterCompany?->address)
                     <p class="bh-text-muted d-flex gap-2 mb-2">
                         <i class="bx bx-map text-bh-accent bh-accent"></i>

@@ -32,13 +32,11 @@
                                 @if ($product->thumbnail)
                                     <img src="{{ asset('storage/' . $product->thumbnail->image) }}" alt="{{ $product->name }}">
                                 @else
-                                    <div class="w-100 h-100 d-flex align-items-center justify-content-center" style="background: var(--bh-accent-soft);">
-                                        <i class="bx bx-image-alt fs-1 bh-accent"></i>
-                                    </div>
+                                    @include('site.partials.fabric-image', ['name' => $category->name])
                                 @endif
                             </div>
                             <div class="p-4">
-                                <h5 class="text-white mb-1">{{ $product->name }}</h5>
+                                <h5 class="fw-bold mb-1">{{ $product->name }}</h5>
                                 <p class="bh-text-muted small mb-0">{{ Str::limit(strip_tags($product->description), 90) }}</p>
                             </div>
                         </a>

@@ -5,10 +5,24 @@ namespace Database\Seeders;
 use App\Models\Product;
 use App\Models\ProductCategory;
 use Illuminate\Database\Seeder;
-use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 
 class ProductSeeder extends Seeder
 {
+    /**
+     * Maps each product category to the generated textile swatch that represents it.
+     *
+     * @var array<string, string>
+     */
+    private array $categoryImages = [
+        'Woven Garments' => 'woven-apparel',
+        'Knitwear' => 'knit',
+        'Denim' => 'denim',
+        'Home Textile' => 'home-textile',
+        'Footwear' => 'footwear-leather',
+        'Bags & Accessories' => 'bags-accessories',
+    ];
+
     /**
      * Run the database seeds.
      */
@@ -84,6 +98,8 @@ class ProductSeeder extends Seeder
                 continue;
             }
 
+            $fabricKey = $this->categoryImages[$categoryName] ?? 'woven-apparel';
+
             foreach ($products as $productData) {
                 $product = Product::create([
                     'product_category_id' => $category->id,
@@ -91,11 +107,18 @@ class ProductSeeder extends Seeder
                     'description' => $productData['description'],
                 ]);
 
-                foreach (range(1, 2) as $index) {
+                foreach ([1 => $fabricKey, 2 => $fabricKey.'-detail'] as $index => $sourceName) {
+                    $sourcePath = public_path("site/images/products/{$sourceName}.jpg");
+
+                    if (! is_file($sourcePath)) {
+                        continue;
+                    }
+
+                    $destination = 'products/'.str()->slug($productData['name']).'-'.$index.'.jpg';
+                    Storage::disk('public')->put($destination, file_get_contents($sourcePath));
+
                     $product->images()->create([
-                        'image' => UploadedFile::fake()
-                            ->image(str()->slug($productData['name']).'-'.$index.'.jpg', 1000, 1000)
-                            ->store('products', 'public'),
+                        'image' => $destination,
                         'is_thumbnail' => $index === 1,
                     ]);
                 }

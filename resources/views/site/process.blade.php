@@ -20,7 +20,7 @@
                     <div class="bh-timeline-item" data-bh-animate data-bh-delay="{{ $index * 90 }}">
                         <span class="bh-timeline-node"><i class="{{ $process->icon }}"></i></span>
                         <div class="bh-timeline-card">
-                            <h5 class="text-white mb-2">{{ $process->title }}</h5>
+                            <h5 class="fw-bold mb-2">{{ $process->title }}</h5>
                             <p class="bh-text-muted mb-0">{{ $process->description }}</p>
                         </div>
                     </div>

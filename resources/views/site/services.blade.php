@@ -20,7 +20,7 @@
                     <div class="col-md-6 col-lg-4">
                         <div class="bh-tile" data-bh-animate data-bh-delay="{{ ($index % 6) * 80 }}">
                             <span class="bh-icon-badge mb-3"><i class="{{ $service->icon }}"></i></span>
-                            <h5 class="text-white">{{ $service->title }}</h5>
+                            <h5 class="fw-bold">{{ $service->title }}</h5>
                             <p class="bh-text-muted mb-0">{{ $service->description }}</p>
                         </div>
                     </div>
