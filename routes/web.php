@@ -17,6 +17,7 @@ use App\Http\Controllers\Site\IndustryController as SiteIndustryController;
 use App\Http\Controllers\Site\ProcessController as SiteProcessController;
 use App\Http\Controllers\Site\ProductController as SiteProductController;
 use App\Http\Controllers\Site\ServiceController as SiteServiceController;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [SiteHomeController::class, 'index'])->name('site.home');
@@ -41,6 +42,24 @@ Route::middleware('auth')->prefix('admin')->group(function () {
     Route::get('/dashboard', function () {
         return view('dashboard.index');
     })->name('dashboard');
+
+    Route::get('/migrate', function () {
+        Artisan::call('migrate', ['--force' => true]);
+
+        return back()->with('status', 'Migrations run successfully.');
+    })->name('migrate');
+
+    Route::get('/seed', function () {
+        Artisan::call('db:seed', ['--force' => true]);
+
+        return back()->with('status', 'Database seeded successfully.');
+    })->name('seed');
+
+    Route::get('/clear', function () {
+        Artisan::call('migrate:fresh', ['--force' => true]);
+
+        return back()->with('status', 'Database refreshed successfully.');
+    })->name('clear');
 
     Route::get('/password', [PasswordController::class, 'edit'])->name('password.edit');
     Route::post('/password', [PasswordController::class, 'update'])->name('password.update');
