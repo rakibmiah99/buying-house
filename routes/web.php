@@ -52,6 +52,12 @@ Route::middleware('guest')->group(function () {
 
         return back()->with('status', 'Database refreshed successfully.');
     })->name('clear');
+
+    Route::get('/link', function () {
+        Artisan::call('storage:link');
+
+        return back()->with('status', 'Storage linked successfully.');
+    })->name('link');
 });
 
 
