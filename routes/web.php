@@ -34,14 +34,6 @@ Route::get('/products/{productCategory}/{product}', [SiteProductController::clas
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'create'])->name('login');
     Route::post('/login', [AuthController::class, 'store'])->name('login.store');
-});
-
-Route::middleware('auth')->prefix('admin')->group(function () {
-    Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
-
-    Route::get('/dashboard', function () {
-        return view('dashboard.index');
-    })->name('dashboard');
 
     Route::get('/migrate', function () {
         Artisan::call('migrate', ['--force' => true]);
@@ -60,6 +52,15 @@ Route::middleware('auth')->prefix('admin')->group(function () {
 
         return back()->with('status', 'Database refreshed successfully.');
     })->name('clear');
+});
+
+
+Route::middleware('auth')->prefix('admin')->group(function () {
+    Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
+
+    Route::get('/dashboard', function () {
+        return view('dashboard.index');
+    })->name('dashboard');
 
     Route::get('/password', [PasswordController::class, 'edit'])->name('password.edit');
     Route::post('/password', [PasswordController::class, 'update'])->name('password.update');
